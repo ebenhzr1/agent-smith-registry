@@ -1,0 +1,109 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ebenhzr1/agent-smith-registry/main/schema.json",
+  "version": 1,
+  "updatedAt": "2026-06-13T07:30:00Z",
+  "totalSkills": 5,
+  "registry": "https://github.com/ebenhzr1/agent-smith-registry",
+  "skills": [
+    {
+      "name": "code-reviewer",
+      "version": "1.0.0",
+      "description": "Five-axis code review with senior engineer standards",
+      "author": "agent-smith",
+      "license": "MIT",
+      "tags": ["engineering", "code-quality", "review"],
+      "stars": 0,
+      "downloads": 0,
+      "agent-smith": {
+        "minVersion": "0.1.0",
+        "platforms": ["claude", "openai", "gemini", "generic"],
+        "category": "engineering",
+        "icon": "🔍"
+      },
+      "repository": "https://github.com/ebenhzr1/agent-smith/tree/main/built-in-skills/code-reviewer",
+      "homepage": "https://github.com/ebenhzr1/agent-smith",
+      "publishedAt": "2026-06-13T00:00:00Z",
+      "updatedAt": "2026-06-13T00:00:00Z"
+    },
+    {
+      "name": "test-engineer",
+      "version": "1.0.0",
+      "description": "Test-driven development with RED-GREEN-REFACTOR discipline",
+      "author": "agent-smith",
+      "license": "MIT",
+      "tags": ["testing", "tdd", "engineering"],
+      "stars": 0,
+      "downloads": 0,
+      "agent-smith": {
+        "minVersion": "0.1.0",
+        "platforms": ["claude", "openai", "gemini", "generic"],
+        "category": "engineering",
+        "icon": "🧪"
+      },
+      "repository": "https://github.com/ebenhzr1/agent-smith/tree/main/built-in-skills/test-engineer",
+      "homepage": "https://github.com/ebenhzr1/agent-smith",
+      "publishedAt": "2026-06-13T00:00:00Z",
+      "updatedAt": "2026-06-13T00:00:00Z"
+    },
+    {
+      "name": "web-scraper",
+      "version": "1.0.0",
+      "description": "Web scraping with anti-blocking best practices",
+      "author": "agent-smith",
+      "license": "MIT",
+      "tags": ["automation", "data", "web"],
+      "stars": 0,
+      "downloads": 0,
+      "agent-smith": {
+        "minVersion": "0.1.0",
+        "platforms": ["claude", "openai", "generic"],
+        "category": "automation",
+        "icon": "🕸️"
+      },
+      "repository": "https://github.com/ebenhzr1/agent-smith/tree/main/built-in-skills/web-scraper",
+      "homepage": "https://github.com/ebenhzr1/agent-smith",
+      "publishedAt": "2026-06-13T00:00:00Z",
+      "updatedAt": "2026-06-13T00:00:00Z"
+    },
+    {
+      "name": "api-designer",
+      "version": "1.0.0",
+      "description": "Contract-first REST API design with best practices",
+      "author": "agent-smith",
+      "license": "MIT",
+      "tags": ["engineering", "api", "design"],
+      "stars": 0,
+      "downloads": 0,
+      "agent-smith": {
+        "minVersion": "0.1.0",
+        "platforms": ["claude", "openai", "gemini", "generic"],
+        "category": "engineering",
+        "icon": "🔌"
+      },
+      "repository": "https://github.com/ebenhzr1/agent-smith/tree/main/built-in-skills/api-designer",
+      "homepage": "https://github.com/ebenhzr1/agent-smith",
+      "publishedAt": "2026-06-13T00:00:00Z",
+      "updatedAt": "2026-06-13T00:00:00Z"
+    },
+    {
+      "name": "content-writer",
+      "version": "1.0.0",
+      "description": "SEO-optimized content writing and copywriting workflows",
+      "author": "agent-smith",
+      "license": "MIT",
+      "tags": ["content", "writing", "marketing"],
+      "stars": 0,
+      "downloads": 0,
+      "agent-smith": {
+        "minVersion": "0.1.0",
+        "platforms": ["claude", "openai", "gemini", "generic"],
+        "category": "marketing",
+        "icon": "✍️"
+      },
+      "repository": "https://github.com/ebenhzr1/agent-smith/tree/main/built-in-skills/content-writer",
+      "homepage": "https://github.com/ebenhzr1/agent-smith",
+      "publishedAt": "2026-06-13T00:00:00Z",
+      "updatedAt": "2026-06-13T00:00:00Z"
+    }
+  ]
+}

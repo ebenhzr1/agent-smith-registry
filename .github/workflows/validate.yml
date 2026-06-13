@@ -1,0 +1,47 @@
+name: Publish Registry
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'registry.json'
+      - 'schema.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate registry.json
+        run: |
+          echo "Validating registry JSON syntax..."
+          python3 -m json.tool registry.json > /dev/null && echo "✓ Valid JSON"
+
+          TOTAL=$(python3 -c "import json; d=json.load(open('registry.json')); print(d['totalSkills'])")
+          COUNT=$(python3 -c "import json; d=json.load(open('registry.json')); print(len(d['skills']))")
+          echo "✓ Total skills declared: $TOTAL"
+          echo "✓ Total skills in list: $COUNT"
+
+          if [ "$TOTAL" -ne "$COUNT" ]; then
+            echo "❌ Mismatch: totalSkills=$TOTAL != skills.length=$COUNT"
+            exit 1
+          fi
+
+          # Validate each skill
+          python3 -c "
+import json
+d = json.load(open('registry.json'))
+errors = []
+for i, s in enumerate(d['skills']):
+    if 'name' not in s: errors.append(f'skill[{i}]: missing name')
+    if 'version' not in s: errors.append(f'{s.get(\"name\",\"?\")}: missing version')
+    if 'description' not in s: errors.append(f'{s[\"name\"]}: missing description')
+    if 'agent-smith' not in s: errors.append(f'{s[\"name\"]}: missing agent-smith config')
+    if 'platforms' not in s.get('agent-smith', {}): errors.append(f'{s[\"name\"]}: missing platforms')
+if errors:
+    for e in errors: print(f'❌ {e}')
+    exit(1)
+else:
+    print('✓ All skills validated')
+"

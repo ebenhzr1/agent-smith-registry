@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Smith Registry Schema",
+  "description": "Schema for the Agent Smith skill registry JSON file",
+  "type": "object",
+  "required": ["version", "updatedAt", "totalSkills", "skills"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "totalSkills": { "type": "integer", "minimum": 0 },
+    "registry": { "type": "string", "format": "uri" },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "version", "description", "tags", "agent-smith"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "description": { "type": "string", "maxLength": 200 },
+          "author": { "type": "string" },
+          "license": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "stars": { "type": "integer", "minimum": 0 },
+          "downloads": { "type": "integer", "minimum": 0 },
+          "agent-smith": {
+            "type": "object",
+            "required": ["platforms", "category"],
+            "properties": {
+              "minVersion": { "type": "string" },
+              "platforms": { "type": "array", "items": { "type": "string" } },
+              "category": { "type": "string" },
+              "icon": { "type": "string" }
+            }
+          },
+          "repository": { "type": "string", "format": "uri" },
+          "homepage": { "type": "string", "format": "uri" },
+          "publishedAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}
